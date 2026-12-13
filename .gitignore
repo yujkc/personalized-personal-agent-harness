@@ -1,0 +1,35 @@
+# Local sessions, state, credentials and external assets
+.personalization/
+.pa-harness/
+*.sqlite
+*.sqlite3
+*.sqlite*
+*.db
+*.db-shm
+*.db-wal
+*.log
+.env
+.env.*
+*.pem
+*.key
+settings.json
+config.json
+*.onnx
+models/
+workspaces/
+runs/
+logs/
+evaluation/
+benchmarks/
+# Python build output and local tooling
+.venv*/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.coverage*
+htmlcov/
+.DS_Store

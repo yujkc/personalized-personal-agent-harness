@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="314" viewBox="0 0 1200 314" role="img" aria-labelledby="title desc">
+  <title id="title">Personalized Personal Agent Harness</title>
+  <desc id="desc">Personalized Personal Agent Harness. Three transparent plates represent user modeling, planning and delivery. A return path connects the layers through shared memory.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1=".4" y2=".6">
+      <stop stop-color="#0e1829"/><stop offset="1" stop-color="#10253b"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#157883" stop-opacity=".42"/><stop offset="1" stop-color="#144564" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="points" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.05" fill="#97c5db" opacity=".23"/>
+    </pattern>
+    <pattern id="mesh" width="38" height="15" patternUnits="userSpaceOnUse">
+      <path d="M0 0 38 15M38 0 0 15" fill="none" stroke="#b7eff4" stroke-opacity=".14"/>
+    </pattern>
+    <linearGradient id="a" x1="0" x2="1" y1="1" y2="0">
+      <stop stop-color="#147f80"/><stop offset="1" stop-color="#244368"/>
+    </linearGradient>
+    <linearGradient id="b" x1="0" x2="1" y1="0" y2="1">
+      <stop stop-color="#365498"/><stop offset="1" stop-color="#23385f"/>
+    </linearGradient>
+    <linearGradient id="c" x1="0" x2="1" y1="1" y2="0">
+      <stop stop-color="#894b34"/><stop offset="1" stop-color="#41334c"/>
+    </linearGradient>
+    <path id="plate" d="M-157 -4 -12 -61 Q0 -66 12 -61 L157 -4 Q167 0 157 4 L12 61 Q0 66 -12 61 L-157 4 Q-167 0 -157 -4Z"/>
+    <path id="front" d="M-162 0Q-162 2 -157 4L-12 61Q0 66 12 61L157 4Q162 2 162 0V8Q162 10 157 12L12 69Q0 74 -12 69L-157 12Q-162 10 -162 8Z"/>
+    <g id="pin" fill="#0e273b" stroke="#a7fff1" stroke-width="2.4"><circle r="5.4"/></g>
+    <path id="cross" d="M0 -6V6M-6 0H6" stroke="#a8c4db" stroke-width="1.4" opacity=".6"/>
+  </defs>
+  <rect width="1200" height="314" rx="18" fill="url(#bg)"/>
+  <ellipse cx="879" cy="150" rx="385" ry="231" fill="url(#glow)"/>
+  <path fill="url(#points)" d="M540 0H1180Q1200 0 1200 20V294Q1200 314 1180 314H540Z"/>
+  <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif">
+    <g transform="translate(61 58)" stroke="#78ecda" stroke-width="2.8" stroke-linejoin="round" fill="none">
+      <path d="M0 2 18 -7 36 2 18 11Z" fill="#2e777d"/>
+      <path d="M0 10 18 19 36 10M0 18 18 27 36 18"/>
+    </g>
+    <text x="116" y="75" fill="#9ae8dd" font-size="19" font-weight="600" letter-spacing="3.2">PERSONAL AGENT</text>
+    <text x="55" y="186" fill="#f8fafc" font-size="94" font-weight="700" letter-spacing="-3.7">PA Harness</text>
+    <text x="62" y="244" fill="#c1d4e6" font-size="25" letter-spacing=".1">A three-layer framework for personalization</text>
+  </g>
+  <g fill="none" stroke="#80a8c5" stroke-opacity=".38" stroke-width="1.2">
+    <path d="M636 41H1148M636 273H1148M636 41V273M1148 41V273" stroke-dasharray="2 6"/>
+    <path d="M712 83V225M1036 83V225M874 12V302" stroke-dasharray="4 6"/>
+    <path d="m645 193 226-89 247 97M645 123l226 89 247-97" opacity=".65"/>
+  </g>
+  <g>
+    <use href="#cross" x="636" y="41"/><use href="#cross" x="1148" y="41"/>
+    <use href="#cross" x="636" y="273"/><use href="#cross" x="1148" y="273"/>
+  </g>
+  <g transform="translate(874 222)" stroke-linejoin="round">
+    <use href="#front" stroke="#eaa882" fill="#4b3537" stroke-width="1.6"/>
+    <use href="#plate" fill="url(#c)" stroke="#ffc19b" stroke-width="2"/>
+    <use href="#plate" fill="url(#mesh)"/>
+    <g fill="none" stroke="#ffd1ad" stroke-linecap="round" stroke-width="3.1">
+      <path d="m-104 6 88 35m-64 -40 89 35m-59 -37 75 30" opacity=".9"/>
+      <path d="M61 22 89 11l15 6"/>
+    </g>
+  </g>
+  <g transform="translate(874 152)" stroke-linejoin="round">
+    <use href="#front" stroke="#92afff" fill="#1d3156" stroke-width="1.6"/>
+    <use href="#plate" fill="url(#b)" stroke="#9abaff" stroke-width="2"/>
+    <use href="#plate" fill="url(#mesh)"/>
+    <path d="M-113 0 -56 23 8 -2M-56 23 -11 41 93 0" fill="none" stroke="#b7d0ff" stroke-width="2.6"/>
+    <g fill="#15263f" stroke="#cbdaff" stroke-width="2.4"><circle cx="-56" cy="23" r="5"/><circle cx="-11" cy="41" r="5"/><circle cx="46" cy="19" r="5"/></g>
+  </g>
+  <g transform="translate(874 82)" stroke-linejoin="round">
+    <use href="#front" stroke="#6de9d6" fill="#14535f" stroke-width="1.6"/>
+    <use href="#plate" fill="url(#a)" stroke="#85f6da" stroke-width="2"/>
+    <use href="#plate" fill="url(#mesh)"/>
+    <g stroke="#80efdb" stroke-width="2" fill="none">
+      <ellipse rx="61" ry="24" opacity=".6" stroke-dasharray="3 6"/>
+      <path d="M-109 1 -61 -18 0 5 83 -27M-61 -18 -15 -35 47 -11 108 12M-92 16 -50 0 45 37 108 12M-24 38 -64 22 0 -3 55 17 82 7"/>
+    </g>
+    <use href="#pin" x="-109" y="1"/><use href="#pin" x="-61" y="-18"/><use href="#pin" x="-15" y="-35"/>
+    <use href="#pin" x="47" y="-11"/><use href="#pin" x="108" y="12"/><use href="#pin" x="45" y="37"/>
+    <use href="#pin" x="-64" y="22"/><use href="#pin" x="-24" y="38"/>
+    <g fill="#123348" stroke="#bcfff2" stroke-width="2"><ellipse rx="26" ry="12"/><ellipse rx="15" ry="6" fill="#9bffe6"/></g>
+  </g>
+  <g stroke="#91d7d5" fill="none" stroke-width="1.6">
+    <path d="M707 224H680Q666 224 666 210V96Q666 83 680 83H699" stroke-dasharray="5 5"/>
+    <path d="M692 77 699 83 692 89"/>
+  </g>
+  <g font-family="ui-monospace,monospace" font-size="18" font-weight="600">
+    <path d="M1049 82h33" stroke="#92f4e4"/><text x="1095" y="89" fill="#92f4e4">L1</text>
+    <path d="M1049 152h33" stroke="#aec6ff"/><text x="1095" y="159" fill="#aec6ff">L2</text>
+    <path d="M1049 222h33" stroke="#ffd0ab"/><text x="1095" y="229" fill="#ffd0ab">L3</text>
+  </g>
+</svg>

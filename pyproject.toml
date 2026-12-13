@@ -1,0 +1,41 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pa-harness"
+version = "0.1.0"
+description = "Evidence-backed personalization, scoped memory and delivery checks for personal agents"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{name = "PA Harness contributors"}]
+license = "MIT"
+license-files = ["LICENSE", "LICENSES/*", "NOTICE.md"]
+dependencies = ["pydantic>=2.12,<3"]
+
+[project.urls]
+Repository = "https://github.com/yujkc/personalized-personal-agent-harness"
+Issues = "https://github.com/yujkc/personalized-personal-agent-harness/issues"
+
+[project.optional-dependencies]
+nanobot = ["nanobot-ai==0.5.0"]
+semantic = ["numpy>=1.26,<3", "onnxruntime>=1.20,<2", "tokenizers>=0.20,<1"]
+preview = ["markdown-it-py>=3,<5", "pygments>=2.15,<3"]
+test = ["pytest>=8,<10", "pytest-asyncio>=1,<2", "ruff>=0.12,<1"]
+
+[project.scripts]
+pa-harness = "pa_harness.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pa_harness"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/tools", "/tests", "/examples", "/assets", "/docs", "/LICENSES", "/LICENSE", "/NOTICE.md", "/README.md", "/pyproject.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+line-length = 112
+target-version = "py311"

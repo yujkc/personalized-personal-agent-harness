@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>PA Harness · Overview</title>
+<style>
+:root{
+ --bg:#fff;--sub:#f6f8fa;--fg:#1f2328;--muted:#59636e;--border:#d1d9e0;--line:#d1d9e0ae;
+ --accent:#0969da;--chip:#ddf4ff;--active:#fd8c73;--code:#818b981e;
+ --keyword:#cf222e;--string:#0a3069;--function:#6639ba;--literal:#0550ae;
+ --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+ --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;color-scheme:light
+}
+:root[data-theme=dark]{
+ --bg:#0d1117;--sub:#151b23;--fg:#f0f6fc;--muted:#a1abb6;--border:#3d444d;--line:#3d444db3;
+ --accent:#79c0ff;--chip:#142c46;--active:#f78166;--code:#656c7633;
+ --keyword:#ff7b72;--string:#a5d6ff;--function:#d2a8ff;--literal:#79c0ff;color-scheme:dark
+}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.55 var(--font)}
+a{color:var(--accent);text-underline-offset:3px;text-decoration:none}a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button,input,select{margin:0;color:inherit;background:none;border:0;font:inherit}button,select{cursor:pointer}
+svg{flex-shrink:0;vertical-align:middle}h3,h4{margin:0 0 10px}h4{font-size:12px;color:var(--muted)}
+header{background:var(--sub);border-bottom:1px solid var(--border)}
+.wrap{width:min(1240px,100% - 64px);margin:auto}
+.row{display:flex;align-items:center;gap:10px;min-width:0}
+.brand{height:66px;font-size:16px;font-weight:600}.brand a{color:var(--fg)}
+.brand .mark{width:32px;height:32px;display:grid;place-items:center;background:#152941;border-radius:9px;color:#8debd9}
+.mark svg{width:23px;height:23px;stroke-width:2}
+.pill{color:var(--muted);font-weight:500;font-size:12px;line-height:21px;border:1px solid var(--border);padding:0 8px;border-radius:20px}
+.spacer{flex:1}
+.action{border-radius:7px;height:34px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 10px;border:1px solid var(--border);font-size:13px;font-weight:500;white-space:nowrap}
+.action:hover{background:var(--code);text-decoration:none}.icon{padding:0;width:34px;flex-shrink:0}
+kbd{font:12px/17px var(--mono);border:1px solid var(--border);border-radius:4px;padding:0 5px;margin-left:20px;color:var(--muted)}
+:root:not([data-theme=dark]) .light,:root[data-theme=dark] .dark{display:none}
+nav{display:flex;align-items:stretch;gap:10px;min-height:44px}
+nav a{position:relative;display:flex;align-items:center;gap:8px;color:var(--fg);padding:0 12px 7px}
+nav a svg{color:var(--muted)}nav a:hover{color:var(--accent);text-decoration:none}
+nav a[aria-current=page]{font-weight:600}
+nav a[aria-current=page]::after{content:"";position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--active);border-radius:4px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:32px;align-items:start;margin-top:26px}
+main{border:1px solid var(--border);border-radius:9px;min-width:0}
+.file{min-height:50px;padding:8px 18px;border-bottom:1px solid var(--line);font-size:13px}
+.file svg,.muted{color:var(--muted)}#fileName{overflow-wrap:anywhere}
+select{border:1px solid var(--border);border-radius:6px;font:13px var(--mono);padding:6px 9px;background:var(--sub);min-width:0;max-width:80%}
+.file .action{height:30px;padding:0 8px}.file .action svg{width:16px}
+#outline{display:none}.file .wrap-toggle{margin-left:auto}
+body[data-tab=source] .file{position:sticky;top:0;background:var(--bg);z-index:1;border-radius:8px 8px 0 0}
+aside{position:sticky;top:22px;font-size:14px;min-width:0;max-height:calc(100vh - 44px);overflow:auto;scrollbar-width:thin}
+aside section{border-bottom:1px solid var(--line);padding:3px 0 20px;margin-bottom:18px}
+aside h3{font-size:16px}aside p{margin:6px 0 14px;font-size:15px;line-height:1.65}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:17px}
+.tags span{background:var(--chip);color:var(--accent);padding:3px 10px;font-size:12px;font-weight:600;border-radius:30px}
+aside a.row{color:var(--muted);margin-top:12px;font-size:13px}
+aside a:hover{color:var(--accent)}
+.toc a,#outlineList a{display:block;padding:6px 0;color:var(--muted);font-size:14px}
+.toc a[aria-current],.toc a:hover{color:var(--accent)}
+#directory div{margin-bottom:16px}#directory h4{margin:0 0 4px;padding-left:7px}
+#directory a,#results a{display:flex;align-items:center;gap:8px;font-size:13px;padding:6px 8px;color:var(--fg);border-radius:6px;overflow-wrap:anywhere}
+#directory svg,#results svg{color:var(--muted);width:16px}
+#directory a:hover,#results a:hover{background:var(--sub);text-decoration:none}
+#directory [aria-current],#results [aria-current]{background:var(--chip);color:var(--accent)}
+body:not([data-tab=source]) .source-list,body:not([data-tab=licenses]) .license-list,
+body[data-tab=source] #about,body[data-tab=source] #tocArea,body[data-tab=licenses] #tocArea{display:none}
+article{font-size:16px;line-height:1.65;padding:30px 34px 38px;overflow-wrap:anywhere}
+article>:first-child{margin-top:0}article>:last-child{margin-bottom:0}
+article h1,article h2,article h3,article h4{line-height:1.35;margin:1.25em 0 .65em;font-weight:650;scroll-margin-top:18px;color:var(--fg)}
+article h1,article h2{padding-bottom:.33em;border-bottom:1px solid var(--line)}
+article h1{font-size:2em;margin-top:.78em}article h2{font-size:1.48em}article h3{font-size:1.18em}article h4{font-size:1em}
+article p{margin:0 0 16px}
+article>p:first-child:has(img.cover){margin-bottom:15px}
+article>p:first-child:has(img.cover)+p{font-size:14px}
+article>p:first-child:has(img.cover)+p a{text-decoration:none}
+article img{display:block;width:100%;height:auto;border-radius:10px;cursor:zoom-in}
+article a{text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--accent) 50%,transparent)}
+article ul,article ol{padding-left:1.6em}article li+li{margin-top:8px}
+article blockquote{padding:0 16px;color:var(--muted);border-left:4px solid var(--border);margin:14px 0}
+code,pre{font:85%/1.55 var(--mono)}
+code{background:var(--code);padding:.19em .35em;border-radius:5px;white-space:normal}
+pre{margin:16px 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;padding:16px;background:var(--sub);border-radius:7px}
+pre code{background:transparent;padding:0;font:inherit;white-space:inherit}
+.legal{background:var(--bg);padding:0;line-height:1.6}
+.keyword{color:var(--keyword)}.string{color:var(--string)}.function{color:var(--function)}
+.comment{color:var(--muted)}.literal{color:var(--literal)}
+article[data-tab=source]{padding:0;overflow:hidden;border-radius:0 0 9px 9px}
+pre.source{font-size:13px;line-height:1.64;background:var(--bg);white-space:pre;overflow-x:auto;margin:0;padding:14px 18px 24px 0;tab-size:4;border-radius:0}
+pre.source code{display:block;min-width:max-content;padding-left:64px}
+pre.source.wrap-lines{white-space:pre-wrap}pre.source.wrap-lines code{min-width:0}
+.line{scroll-margin-top:60px}.line::before{content:attr(data-number);display:inline-block;width:48px;margin-left:-64px;margin-right:16px;color:var(--muted);text-align:right;user-select:none}
+.line.selected{background:var(--chip)}
+.table-wrap{overflow-x:auto;margin:10px 0 18px;scrollbar-width:thin}
+table{border-collapse:collapse;width:100%;text-align:left;table-layout:auto}
+th,td{padding:9px 13px;border:1px solid var(--border);vertical-align:top;overflow-wrap:normal}
+td:first-child,th:first-child{min-width:112px}td code,th code{overflow-wrap:anywhere}
+th{font-weight:600}tr:nth-child(even){background:var(--sub)}
+footer{margin:30px auto 0;padding:24px 0 36px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+footer a{color:var(--muted)}
+dialog{padding:0;color:var(--fg);border-radius:13px;background:var(--bg);width:min(580px,94vw);max-width:96vw;max-height:88dvh;border:1px solid var(--border);box-shadow:0 20px 60px #03091433}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:#0209129c}body:has(dialog[open]){overflow:hidden}
+dialog .row{justify-content:space-between;padding:13px 18px;border-bottom:1px solid var(--line);flex:none}
+#figure{width:min(1260px,96vw)}
+.zoom{overflow:auto;padding:12px}
+.zoom img{display:block;width:100%;max-width:none}.zoom.large img{min-width:1120px;width:140%}
+#searchBox{flex:1;min-width:0;padding:4px;font-size:16px;outline:0}
+#results,#outlineList{padding:12px 16px;overflow:auto;max-height:63dvh}
+#results h4{padding:0 8px;margin:12px 0 5px}#results div:first-child h4{margin-top:0}
+#empty{margin:4px 8px 16px;color:var(--muted)}
+[hidden]{display:none!important}
+@media(max-width:1040px){
+ .layout{display:block}aside{display:none}.wrap{width:min(940px,100% - 36px)}#outline{display:flex}
+}
+@media(max-width:800px){nav{justify-content:space-between;gap:0}nav a{padding:0 7px 6px;gap:6px;font-size:13px}article{padding:24px 22px}}
+@media(max-width:680px){
+ .wrap{width:100%}.brand{padding:0 15px;height:56px;gap:8px}.brand .mark{width:28px;height:28px}
+ .brand .action{width:33px;padding:0}#find span,#find kbd{display:none}
+ nav{padding:0 8px;min-height:40px}nav a{font-size:13px;padding:3px 7px 7px;gap:4px}nav a svg{display:none}
+ .layout{margin-top:0}main{border:none}.file{padding:8px 14px;min-height:44px;gap:6px}.file>svg{width:16px}
+ article{padding:18px 16px 28px;font-size:15px}article>p:first-child:has(img.cover)+p{font-size:13px;line-height:1.85}
+ article h1{font-size:1.78em}article h2{font-size:1.34em}article img{border-radius:6px}
+ article table{font-size:14px}article pre{font-size:12px;padding:12px}article pre.source{font-size:12px}
+ .file select{font-size:12px;max-width:calc(100% - 20px);flex:1}.file .action{font-size:12px}
+ .file #copyLabel{display:none}body[data-tab=source] .file>svg{display:none}
+ .line::before{margin-left:-44px;width:33px;margin-right:11px}pre.source code{padding-left:44px}
+ footer{padding:18px 16px 32px;margin:0;font-size:12px}dialog .row{font-size:13px;padding:10px 12px}
+ article table,article tbody,article tr,article td{display:block;min-width:0;width:100%}
+ article thead{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%)}
+ article tr{border-radius:8px;overflow:hidden;margin-bottom:12px;border:1px solid var(--border)}
+ article tr:nth-child(even){background:transparent}
+ article td{border:none;border-top:1px solid var(--line);padding:9px 12px;overflow-wrap:anywhere}
+ article td:first-child{background:var(--sub);border-top:0;font-weight:600}
+ article td[data-heading]::before{content:attr(data-heading);display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:3px}
+}
+@media(max-width:475px){
+ nav{display:grid;grid-template-columns:repeat(3,1fr);padding:0 6px 3px}
+ nav a{padding:8px 0;justify-content:center;gap:6px}nav a svg{display:inline;width:16px}
+ .brand{padding:0 12px}.pill{font-size:11px;padding:0 6px}
+}
+@media(max-width:360px){.pill{display:none}.brand{height:52px}nav a{font-size:12px}.file{padding:8px 10px}}
+</style>
+</head>
+<body data-tab="overview">
+<header><div class="wrap">
+<div class="brand row">
+<a href="#overview" class="mark" aria-label="PA Harness home">@@layers@@</a><a href="#overview">pa-harness</a>
+<span class="pill">Offline preview</span><div class="spacer"></div>
+<button class="action" id="find" aria-label="Find a file" aria-haspopup="dialog">@@search@@<span>Find a file</span><kbd>F</kbd></button>
+<button class="action icon" id="theme" aria-label="Toggle theme"><span class="dark">@@moon@@</span><span class="light">@@sun@@</span></button>
+</div>
+<nav aria-label="Repository">@@tabs@@</nav>
+</div></header>
+<div class="wrap">
+<div class="layout">
+<main>
+<div class="row file">
+@@file@@<strong id="fileName">README.md</strong>
+<select hidden id="picker" aria-label="Choose file">@@options@@</select>
+<div class="spacer"></div>
+<button hidden id="outline" class="action" aria-haspopup="dialog">@@menu@@ Contents</button>
+<button hidden id="wrap" class="action" aria-pressed="false">Wrap</button>
+<button hidden id="copy" class="action" aria-label="Copy file" title="Copy file">@@copy@@ <span id="copyLabel">Copy</span></button>
+</div>
+@@pages@@
+</main>
+<aside>
+<section id="about">
+<h3>About</h3>
+<p>A Python framework for personal agents that adapt their help to the task, the user’s understanding, and their feedback.</p>
+<div class="tags"><span>personalization</span><span>memory</span><span>python</span><span>nanobot</span></div>
+<a class="row" href="#licenses">@@scale@@ MIT · CC BY 4.0</a>
+<a class="row" href="#source">@@code@@ Browse source files</a>
+</section>
+<section id="tocArea"><h3>On this page</h3>@@contents@@</section>
+<div id="directory">@@indexes@@</div>
+</aside>
+</div>
+<footer><span>PA Harness contributors · <a href="#licenses">Licenses</a></span><a id="back" href="#overview">@@top@@ Back to top</a></footer>
+</div>
+<dialog id="finder" aria-label="Find a file">
+<div class="row">@@search@@<input type="search" id="searchBox" aria-label="Filter files" placeholder="Find a file" autocomplete="off" autofocus><button class="action icon close" aria-label="Close">@@x@@</button></div>
+<div id="results">@@finder@@<p id="empty" hidden>No matching files.</p></div>
+</dialog>
+<dialog id="figure" aria-labelledby="figName">
+<div class="row"><strong id="figName">Architecture</strong><div class="spacer"></div><button class="action" id="zoom">Zoom in</button><button class="action icon close" aria-label="Close">@@x@@</button></div>
+<div class="zoom"><img alt="" id="zoomImg"></div>
+</dialog>
+<dialog id="outlineDialog" aria-labelledby="outlineTitle">
+<div class="row"><strong id="outlineTitle">On this page</strong><button class="action icon close" aria-label="Close">@@x@@</button></div>
+<div id="outlineList"></div>
+</dialog>
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)]
+const root = document.documentElement, picker = $('#picker')
+const allGroups = [...picker.children]
+const current = () => $('article:not([hidden])')
+let wrapChoice = null, copyTimer
+function theme(value) {
+  root.dataset.theme = value
+  $('#theme').title = value === 'dark' ? 'Use light theme' : 'Use dark theme'
+}
+theme(matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light')
+$('#theme').onclick = () => theme(root.dataset.theme === 'dark' ? 'light' : 'dark')
+for (const table of $$('table')) {
+  const headings = [...table.tHead.rows[0].cells].map(cell => cell.textContent)
+  for (const row of table.tBodies[0].rows) for (const cell of row.cells) {
+    if (headings[cell.cellIndex]) cell.dataset.heading = headings[cell.cellIndex]
+  }
+}
+function toggleWrap(value) {
+  const pre = current().querySelector('pre.source')
+  if (!pre) return
+  pre.classList.toggle('wrap-lines', value)
+  $('#wrap').textContent = value ? 'Unwrap' : 'Wrap'
+  $('#wrap').setAttribute('aria-pressed', value)
+}
+$('#wrap').onclick = () => {
+  wrapChoice = $('#wrap').getAttribute('aria-pressed') !== 'true'
+  toggleWrap(wrapChoice)
+}
+function resetCopy() {
+  clearTimeout(copyTimer)
+  $('#copyLabel').textContent = 'Copy'
+  $('#copy').setAttribute('aria-label', 'Copy file')
+}
+$('#copy').onclick = async () => {
+  const code = current().querySelector('pre')
+  let copied = false
+  try { await navigator.clipboard.writeText(code.textContent); copied = true }
+  catch {
+    const selection = getSelection()
+    selection.selectAllChildren(code)
+    try { copied = document.execCommand('copy') } catch {}
+    if (copied) selection.removeAllRanges()
+  }
+  resetCopy()
+  $('#copyLabel').textContent = copied ? 'Copied' : 'Selected'
+  $('#copy').setAttribute('aria-label', copied ? 'File copied' : 'File selected')
+  copyTimer = setTimeout(resetCopy, 2000)
+}
+function showFigure(img) {
+  $('#zoomImg').src = img.src
+  $('#zoomImg').alt = img.alt
+  $('#figName').textContent = img.dataset.asset === 'cover' ? 'PA Harness' : 'Architecture'
+  const zoom = $('.zoom')
+  zoom.classList.toggle('large', innerWidth <= 680)
+  $('#zoom').textContent = zoom.classList.contains('large') ? 'Fit' : 'Zoom in'
+  $('#figure').showModal()
+  zoom.scrollTo(0,0)
+}
+$('#zoom').onclick = () => {
+  $('#zoom').textContent = $('.zoom').classList.toggle('large') ? 'Fit' : 'Zoom in'
+  $('.zoom').scrollTo(0,0)
+}
+for (const img of $$('article img')) {
+  img.tabIndex = 0
+  img.setAttribute('role','button')
+  img.setAttribute('aria-haspopup','dialog')
+  img.title = 'Enlarge image'
+  img.onclick = () => showFigure(img)
+  img.onkeydown = e => { if (['Enter',' '].includes(e.key)) { e.preventDefault(); img.click() } }
+}
+function closeDialogs() {
+  for (const dialog of $$('dialog[open]')) dialog.close()
+}
+for (const dialog of $$('dialog')) {
+  dialog.querySelector('.close').onclick = () => dialog.close()
+  dialog.onclick = e => { if (e.target === dialog || e.target.closest('a')) dialog.close() }
+}
+function show() {
+  closeDialogs()
+  const id = location.hash.slice(1)
+  if (id.startsWith('asset-')) {
+    const image = $$('img[data-asset]').find(img => id === 'asset-' + img.dataset.asset)
+    if (image) { showFigure(image); return }
+  }
+  const line = id.match(/^(.+)--L(\d+)$/)
+  const target = document.getElementById(line ? line[1] : id)
+  const article = target?.closest('article') || $('#overview')
+  const {tab, file} = article.dataset
+  const selectable = ['source','licenses'].includes(tab)
+  document.body.dataset.tab = tab
+  for (const a of $$('article')) a.hidden = a !== article
+  const template = article.querySelector('template')
+  if (template) template.replaceWith(template.content)
+  for (const item of $$('.toc')) item.hidden = item.id !== 'toc-' + article.id
+  const toc = document.getElementById('toc-' + article.id)
+  $('#tocArea').hidden = !toc
+  $('#outline').hidden = !toc
+  $('#outlineList').innerHTML = toc?.innerHTML || ''
+  for (const link of $$('a[aria-current]')) link.removeAttribute('aria-current')
+  $('#nav-' + tab).setAttribute('aria-current','page')
+  for (const link of $$('#directory a,#results a')) {
+    if (link.hash === '#' + article.id) link.setAttribute('aria-current','page')
+  }
+  $('#fileName').textContent = file
+  $('#fileName').hidden = selectable
+  picker.hidden = !selectable
+  if (selectable) {
+    picker.replaceChildren(...allGroups.filter(group => group.dataset.type === tab))
+    picker.value = article.id
+    picker.setAttribute('aria-label',tab === 'source' ? 'Choose a source file' : 'Choose a license file')
+  }
+  $('#copy').hidden = !selectable || article.id === 'licenses'
+  resetCopy()
+  $('#wrap').hidden = tab !== 'source'
+  if (tab === 'source') toggleWrap(wrapChoice ?? innerWidth < 1040)
+  $('#back').href = '#' + article.id
+  document.title = file + ' · pa-harness'
+  $('.line.selected')?.classList.remove('selected')
+  const selected = line && article.querySelector('[data-number="' + line[2] + '"]')
+  if (selected) {
+    selected.classList.add('selected')
+    selected.scrollIntoView({block:'center'})
+  } else if (target && target !== article && article.contains(target)) {
+    target.scrollIntoView()
+    $$('.toc a').find(a => a.hash === location.hash)?.setAttribute('aria-current','location')
+  } else window.scrollTo(0,0)
+}
+picker.onchange = () => { location.hash = picker.value }
+$('#outline').onclick = () => $('#outlineDialog').showModal()
+const search = $('#searchBox')
+search.oninput = () => {
+  const q = search.value.trim().toLowerCase()
+  for (const item of $$('#results a')) item.hidden = !item.textContent.toLowerCase().includes(q)
+  for (const group of $$('#results div')) group.hidden = !group.querySelector('a:not([hidden])')
+  $('#empty').hidden = !!$('#results a:not([hidden])')
+  $('#results').scrollTop = 0
+}
+$('#find').onclick = () => {
+  search.value = ''
+  search.oninput()
+  $('#finder').showModal()
+  search.focus()
+}
+search.onkeydown = e => {
+  const first = $('#results a:not([hidden])')
+  if (e.key === 'Enter') first?.click()
+  if (e.key === 'ArrowDown') first?.focus()
+}
+addEventListener('keydown',e => {
+  if (!e.ctrlKey && !e.metaKey && !e.altKey && !e.repeat && e.key.toLowerCase() === 'f'
+      && !$('dialog[open]') && e.target !== picker) {
+    e.preventDefault()
+    $('#find').click()
+  }
+})
+addEventListener('click', e => {
+  const link = e.target.closest('a[href^="#"]')
+  if (!link || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return
+  if (link.hash.startsWith('#asset-')) {
+    e.preventDefault()
+    const img = $$('img[data-asset]').find(img => '#asset-' + img.dataset.asset === link.hash)
+    if (img) showFigure(img)
+  } else if (link.hash === location.hash) { e.preventDefault(); show() }
+})
+addEventListener('hashchange', show)
+show()
+</script>
+</body></html>
